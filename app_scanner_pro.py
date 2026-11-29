@@ -19,6 +19,8 @@ st.markdown(
     <style>
     [data-testid="manage-app-button"],
     [data-testid="stAppDeployButton"],
+    [data-testid="stToolbar"],
+    [data-testid="stHeaderActionElements"],
     .stAppDeployButton,
     footer,
     #MainMenu {
