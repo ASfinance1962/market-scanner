@@ -19,21 +19,23 @@ st.markdown(
     <style>
     [data-testid="manage-app-button"],
     [data-testid="stAppDeployButton"],
-    [data-testid="stToolbar"],
     [data-testid="stHeaderActionElements"],
     [data-testid="stDecoration"],
-    [class*="stToolbar"],
-    header[data-testid="stHeader"] > div:last-child,
     .stAppDeployButton,
     footer,
     #MainMenu {
         display: none !important;
         visibility: hidden !important;
     }
+    [data-testid="stSidebarCollapsedControl"] {
+        display: block !important;
+        visibility: visible !important;
+    }
     </style>
     """,
     unsafe_allow_html=True
 )
+
 # Aviso Legal (Compliance e Transparência - CMVM / ESMA)
 st.warning(
     "⚠️ **AVISO LEGAL:** Esta plataforma é uma ferramenta exclusivamente tecnológica e educacional de triagem estatística. "
