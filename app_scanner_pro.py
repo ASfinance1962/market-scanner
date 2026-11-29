@@ -117,16 +117,16 @@ if not api_key:
 st.sidebar.header("⚙️ Configurações da Triagem")
 
 mercados = {
-    "Euronext Lisboa (PSI)": ["EDP:ELI", "GALP:ELI", "JMT:ELI", "BCP:ELI", "NOS:ELI", "SON:ELI", "RENE:ELI", "ALTR:ELI"],
-    "EUA (NYSE Blue Chips)": ["JPM", "V", "MA", "JNJ", "WMT", "PG", "DIS", "KO"],
     "EUA (NASDAQ Tech)": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AMD"],
-    "Londres (FTSE 100)": ["SHEL:LSE", "AZN:LSE", "HSBA:LSE", "ULVR:LSE", "BP:LSE", "RIO:LSE"],
-    "Paris (CAC 40)": ["MC:EPA", "OR:EPA", "TTE:EPA", "AIR:EPA", "SAN:EPA", "BNP:EPA"],
-    "Madrid (IBEX 35)": ["SAN:BME", "ITX:BME", "IBE:BME", "BBVA:BME", "TEF:BME", "REP:BME"],
-    "Frankfurt (DAX 40)": ["SAP:XETR", "SIE:XETR", "ALV:XETR", "DTE:XETR", "MBG:XETR", "BMW:XETR"],
-    "Brasil (B3)": ["PETR4:BVMF", "VALE3:BVMF", "ITUB4:BVMF", "BBDC4:BVMF", "BBAS3:BVMF", "WEGE3:BVMF"],
-    "Criptomoedas": ["BTC/USD", "ETH/USD", "SOL/USD", "BNB/USD", "XRP/USD", "ADA/USD"],
+    "EUA (NYSE Blue Chips)": ["JPM", "V", "MA", "JNJ", "WMT", "PG", "DIS", "KO"],
     "ETFs & Índices EUA": ["SPY", "QQQ", "DIA", "IWM", "EEM", "GLD"],
+    "Criptomoedas": ["BTC/USD", "ETH/USD", "SOL/USD", "BNB/USD", "XRP/USD", "ADA/USD"],
+    "Euronext Lisboa (PSI - Plano Pro)": ["EDP:ELI", "GALP:ELI", "JMT:ELI", "BCP:ELI", "NOS:ELI", "SON:ELI", "RENE:ELI", "ALTR:ELI"],
+    "Londres (FTSE 100 - Plano Pro)": ["SHEL:LSE", "AZN:LSE", "HSBA:LSE", "ULVR:LSE", "BP:LSE", "RIO:LSE"],
+    "Paris (CAC 40 - Plano Pro)": ["MC:EPA", "OR:EPA", "TTE:EPA", "AIR:EPA", "SAN:EPA", "BNP:EPA"],
+    "Madrid (IBEX 35 - Plano Pro)": ["SAN:BME", "ITX:BME", "IBE:BME", "BBVA:BME", "TEF:BME", "REP:BME"],
+    "Frankfurt (DAX 40 - Plano Pro)": ["SAP:XETR", "SIE:XETR", "ALV:XETR", "DTE:XETR", "MBG:XETR", "BMW:XETR"],
+    "Brasil (B3 - Plano Pro)": ["PETR4:BVMF", "VALE3:BVMF", "ITUB4:BVMF", "BBDC4:BVMF", "BBAS3:BVMF", "WEGE3:BVMF"],
     "Lista Personalizada": []
 }
 
