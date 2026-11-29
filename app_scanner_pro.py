@@ -130,12 +130,17 @@ mercados = {
     "Lista Personalizada": []
 }
 
-def obter_dados_twelvedata(ticker, chave_api):
+@st.cache_data(ttl=3600, show_spinner=False)
+def _consultar_api_td(ticker, chave_api):
     url = "https://api.twelvedata.com" + f"/time_series?symbol={ticker}&interval=1day&outputsize=220&apikey={chave_api}"
-    resp = requests.get(url).json()
-    if "values" not in resp:
+    return requests.get(url, timeout=15).json()
+
+def obter_dados_twelvedata(ticker, chave_api):
+    dados = _consultar_api_td(ticker, chave_api.strip())
+    if "values" not in dados:
+        _consultar_api_td.clear()
         return pd.DataFrame()
-    df = pd.DataFrame(resp["values"])
+    df = pd.DataFrame(dados["values"])
     df = df.iloc[::-1].reset_index(drop=True)
     for col in ["open", "high", "low", "close"]:
         df[col] = df[col].astype(float)
