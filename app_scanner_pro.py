@@ -21,6 +21,9 @@ st.markdown(
     [data-testid="stAppDeployButton"],
     [data-testid="stToolbar"],
     [data-testid="stHeaderActionElements"],
+    [data-testid="stDecoration"],
+    [class*="stToolbar"],
+    header[data-testid="stHeader"] > div:last-child,
     .stAppDeployButton,
     footer,
     #MainMenu {
@@ -31,7 +34,6 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
-
 # Aviso Legal (Compliance e Transparência - CMVM / ESMA)
 st.warning(
     "⚠️ **AVISO LEGAL:** Esta plataforma é uma ferramenta exclusivamente tecnológica e educacional de triagem estatística. "
