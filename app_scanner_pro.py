@@ -109,7 +109,13 @@ st.sidebar.markdown("---")
 st.sidebar.header("🔑 Dados de Mercado (Chave Gratuita)")
 api_key = st.sidebar.text_input("Sua API Key (Twelve Data):", type="password")
 st.sidebar.caption("Obtenha a sua chave gratuita em [twelvedata.com](https://twelvedata.com) (800 pedidos grátis/dia).")
-
+with st.sidebar.expander("❓ Como obter a API Key grátis (30 seg)"):
+    st.markdown("""
+    **1.** Aceda a **twelvedata.com** (link acima) e entre com a sua conta **Google** *(100% gratuito, sem cartão)*.  
+    **2.** No painel da Twelve Data, clique em **API Keys** no menu esquerdo.  
+    **3.** Clique no botão **Copy** ao lado da sua chave pessoal *(800 consultas grátis/dia)*.  
+    **4.** Cole a chave na caixa acima e prima **Enter**.
+    """)
 if not api_key:
     st.warning("🔑 Cole a sua **API Key gratuita da Twelve Data** na barra lateral para carregar os dados de mercado.")
     st.stop()
