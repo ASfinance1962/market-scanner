@@ -20,6 +20,8 @@ st.markdown(
     [data-testid="manage-app-button"],
     [data-testid="stAppDeployButton"],
     [data-testid="stHeaderActionElements"],
+    [data-testid="stElementToolbar"],
+    button[title="View fullscreen"],
     [data-testid="stDecoration"],
     .stAppDeployButton,
     footer,
@@ -35,6 +37,7 @@ st.markdown(
     """,
     unsafe_allow_html=True
 )
+
 
 # Aviso Legal (Compliance e Transparência - CMVM / ESMA)
 st.warning(
