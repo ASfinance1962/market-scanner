@@ -1,10 +1,12 @@
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 import ta
 import requests
 import time
 from datetime import datetime, timezone
 from supabase import create_client
+
 
 # Configuração da página
 st.set_page_config(
