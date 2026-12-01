@@ -66,16 +66,22 @@ if not st.session_state["utilizador"]:
     email = st.sidebar.text_input("E-mail:")
     password = st.sidebar.text_input("Palavra-passe (mín. 6 caracteres):", type="password")
 
-    if aba == "Criar Conta (7 Dias Grátis)":
+            if aba == "Criar Conta (7 Dias Grátis)":
+        aceito_termos = st.sidebar.checkbox(
+            "Ao criar uma conta, concordo com os Termos e Condições, o Aviso Legal e a Política de Privacidade."
+        )
         if st.sidebar.button("Começar Teste Gratuito de 7 Dias", type="primary"):
-            try:
-                res = supabase.auth.sign_up({"email": email, "password": password})
-                if res.user:
-                    supabase.table("perfis").insert({"id": res.user.id, "email": email}).execute()
-                    st.session_state["utilizador"] = res.user
-                    st.rerun()
-            except Exception as e:
-                st.sidebar.error(f"Erro ao criar conta: {e}")
+            if not aceito_termos:
+                st.sidebar.warning("⚠️ Assinale a caixa acima para aceitar os Termos e Condições e a Política de Privacidade.")
+            else:
+                try:
+                    res = supabase.auth.sign_up({"email": email, "password": password})
+                    if res.user:
+                        supabase.table("perfis").insert({"id": res.user.id, "email": email}).execute()
+                        st.session_state["utilizador"] = res.user
+                        st.rerun()
+                except Exception as e:
+                    st.sidebar.error(f"Erro ao criar conta: {e}")
     else:
         if st.sidebar.button("Entrar", type="primary"):
             try:
