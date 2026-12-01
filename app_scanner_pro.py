@@ -318,7 +318,31 @@ if not df_res.empty:
     # Gráfico de Barras de Variação Diária
     st.markdown("---")
     st.subheader("📊 Comparação de Variação Diária (%)")
-    st.bar_chart(df_res.set_index("Ativo")["Var. (%)"])
+    agora_str = datetime.now().strftime("%d/%m/%Y %H:%M")
+    st.caption(f"🕒 Referência de cotação: **{agora_str}**")
+    fig_bar = px.bar(
+        df_res,
+        x="Ativo",
+        y="Var. (%)",
+        color="Var. (%)",
+        color_continuous_scale=["#ef4444", "#94a3b8", "#10b981"],
+        color_continuous_midpoint=0,
+        text_auto=".2f"
+    )
+    fig_bar.update_traces(
+        hovertemplate="<b>%{x}</b><br>Variação: %{y:.2f}%<br>Data/Hora: " + agora_str + "<extra></extra>"
+    )
+    fig_bar.update_layout(
+        template="plotly_dark",
+        showlegend=False,
+        coloraxis_showscale=False,
+        xaxis_title="Ativo",
+        yaxis_title="Variação (%)",
+        height=380,
+        margin=dict(l=10, r=10, t=20, b=40)
+    )
+    st.plotly_chart(fig_bar, use_container_width=True)
+
 
     # Secção de Gráfico Visual
     st.markdown("---")
