@@ -66,7 +66,7 @@ if not st.session_state["utilizador"]:
     email = st.sidebar.text_input("E-mail:")
     password = st.sidebar.text_input("Palavra-passe (mín. 6 caracteres):", type="password")
 
-            if aba == "Criar Conta (7 Dias Grátis)":
+    if aba == "Criar Conta (7 Dias Grátis)":
         aceito_termos = st.sidebar.checkbox(
             "Ao criar uma conta, concordo com os Termos e Condições, o Aviso Legal e a Política de Privacidade."
         )
