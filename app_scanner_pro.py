@@ -18,9 +18,12 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    [data-testid="stToolbar"], [data-testid="stAppToolbar"], .stAppDeployButton, #MainMenu {
+    [data-testid="stToolbarActions"], .stAppDeployButton, #MainMenu, footer {
         display: none !important;
         visibility: hidden !important;
+    }
+    [data-testid="stAppToolbar"] {
+        background: transparent !important;
     }
     </style>
     """,
