@@ -19,7 +19,7 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    [data-testid="stToolbarActions"], .stAppDeployButton, #MainMenu, footer {
+     [data-testid="stToolbarActions"], .stAppDeployButton, #MainMenu {
         display: none !important;
         visibility: hidden !important;
     }
