@@ -1,0 +1,14 @@
+name: Manter Streamlit Acordado
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  wake-up:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir e acordar app
+        uses: gpenessot/streamlit-keep-alive@main
+        with:
+          app_url: 'https://asmarket1962.streamlit.app'
