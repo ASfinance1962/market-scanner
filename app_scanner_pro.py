@@ -12,7 +12,8 @@ from supabase import create_client
 st.set_page_config(
     page_title="MarketScanner Pro",
     page_icon="📊",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="collapsed"
 )
 
 st.markdown(
