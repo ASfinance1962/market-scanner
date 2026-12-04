@@ -15,6 +15,17 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+    [data-testid="stToolbar"], [data-testid="stAppToolbar"], .stAppDeployButton, #MainMenu {
+        display: none !important;
+        visibility: hidden !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 # Ocultar o botão "Gerenciar aplicativo" e o rodapé padrão do Streamlit
 st.markdown(
     """
