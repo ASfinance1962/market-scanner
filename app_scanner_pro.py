@@ -70,7 +70,11 @@ SUPABASE_URL = "https://arviymkprercxnlpauax.supabase.co"
 SUPABASE_KEY = "sb_publishable_8oB1oixZbqZnW7fPobAVwA_XcadD2Cy"
 LINK_PAGAMENTO_STRIPE = "https://stripe.com"
 
-supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+try:
+    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+except Exception as e:
+    supabase = None
+    st.error(f"Erro Supabase: {e}")
 
 if "utilizador" not in st.session_state:
     st.session_state["utilizador"] = None
