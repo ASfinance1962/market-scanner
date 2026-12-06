@@ -136,7 +136,7 @@ if dados_perfil.data:
         st.info(f"⏳ **Período Experimental:** Restam **{dias_restantes} dia(s)** de acesso gratuito.")
 
 st.sidebar.markdown("---")
-api_key = st.secrets.get("TWELVE_DATA_API_KEY", "cf0d5519460143ca84b1aa04a188c18b")
+api_key = st.secrets.get("TWELVE_DATA_API_KEY", "")
 if not api_key:
     st.warning("🔑 Cole a sua **API Key gratuita da Twelve Data** na barra lateral para carregar os dados de mercado.")
     st.stop()
@@ -157,7 +157,7 @@ mercados = {
     "Lista Personalizada": []
 }
 
-@st.cache_data(ttl=3600, show_spinner=False)
+
 def _consultar_api_td(ticker, chave_api):
     url = "https://api.twelvedata.com" + f"/time_series?symbol={ticker}&interval=1day&outputsize=220&apikey={chave_api}"
     return requests.get(url, timeout=15).json()
