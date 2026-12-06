@@ -157,7 +157,7 @@ mercados = {
     "Lista Personalizada": []
 }
 
-
+@st.cache_data(ttl=300, show_spinner=False)
 def _consultar_api_td(ticker, chave_api):
     url = "https://api.twelvedata.com" + f"/time_series?symbol={ticker}&interval=1day&outputsize=220&apikey={chave_api}"
     return requests.get(url, timeout=15).json()
