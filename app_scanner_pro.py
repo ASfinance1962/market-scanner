@@ -396,11 +396,22 @@ if not df_res.empty:
             # Remove os primeiros 200 dias de aquecimento para que todas as linhas comecem já alinhadas
             dados_plot = dados_grafico.iloc[200:] if len(dados_grafico) > 200 else dados_grafico.dropna()
 
-            st.line_chart(
-                dados_plot[["Preço Fecho", "MME 20", "MME 50", "MME 200", "Bollinger Sup.", "Bollinger Inf."]],
-                color=["#00FFAA", "#FFA500", "#FF4B4B", "#3399FF", "#888888", "#888888"],
-                height=550
+            fig_preco = px.line(
+                dados_plot,
+                y=["Preço Fecho", "MME 20", "MME 50", "MME 200", "Bollinger Sup.", "Bollinger Inf."],
+                color_discrete_sequence=["#00FFAA", "#FFA500", "#FF4B4B", "#3399FF", "#888888", "#888888"]
             )
+            fig_preco.update_layout(
+                template="plotly_dark",
+                height=550,
+                xaxis_title="Data",
+                yaxis_title="Preço",
+                legend_title="Indicadores",
+                hovermode="x unified"
+            )
+            fig_preco.update_xaxes(tickformat="%d/%m/%Y")
+            st.plotly_chart(fig_preco, use_container_width=True)
+
 
 else:
     st.info("Clique em **Executar Triagem Completa** acima para carregar os dados do mercado selecionado.")
