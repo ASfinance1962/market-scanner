@@ -369,7 +369,8 @@ if not df_res.empty:
         height=380,
         margin=dict(l=10, r=10, t=20, b=40)
     )
-    st.plotly_chart(fig_bar, use_container_width=True)
+    st.plotly_chart(fig_bar, use_container_width=True, theme=None)
+
 
 
     # Secção de Gráfico Visual
