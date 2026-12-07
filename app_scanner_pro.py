@@ -417,7 +417,9 @@ if not df_res.empty:
                 height=550,
                 xaxis_title="Data",
                 yaxis_title="Preço",
-                legend_title="Indicadores",
+                legend_title="",
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+
                 hovermode="x unified"
             )
             fig_preco.update_xaxes(tickformat="%d/%m/%Y")
