@@ -412,6 +412,7 @@ if not df_res.empty:
             )
             fig_preco.update_traces(hovertemplate="%{y:.2f}")
             fig_preco.update_layout(
+                title=f"Evolução Técnica — {ativo_escolhido}",
                 template="plotly_dark",
                 height=550,
                 xaxis_title="Data",
@@ -421,6 +422,7 @@ if not df_res.empty:
             )
             fig_preco.update_xaxes(tickformat="%d/%m/%Y")
             st.plotly_chart(fig_preco, use_container_width=True, theme=None)
+
 
 
 
