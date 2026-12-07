@@ -375,9 +375,6 @@ if not df_res.empty:
     st.markdown("---")
     st.subheader("📈 Visualização Gráfica do Ativo (1 Ano)")
 
-         "Selecione um ativo da tabela acima para visualizar o preço e as médias móveis:",
-        df_res["Ativo"].tolist()
-    )
 
     ativo_escolhido = st.selectbox(
         "Selecione um ativo da tabela acima para visualizar o preço e as médias móveis:",
