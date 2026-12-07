@@ -411,7 +411,7 @@ if not df_res.empty:
                 hovermode="x unified"
             )
             fig_preco.update_xaxes(tickformat="%d/%m/%Y")
-            st.plotly_chart(fig_preco, use_container_width=True)
+            st.plotly_chart(fig_preco, use_container_width=True, theme=None)
 
 
 else:
