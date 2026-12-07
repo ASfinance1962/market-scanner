@@ -375,6 +375,10 @@ if not df_res.empty:
     st.markdown("---")
     st.subheader("📈 Visualização Gráfica do Ativo (1 Ano)")
 
+         "Selecione um ativo da tabela acima para visualizar o preço e as médias móveis:",
+        df_res["Ativo"].tolist()
+    )
+
     ativo_escolhido = st.selectbox(
         "Selecione um ativo da tabela acima para visualizar o preço e as médias móveis:",
         df_res["Ativo"].tolist()
@@ -391,11 +395,15 @@ if not df_res.empty:
             dados_grafico["Bollinger Sup."] = bb_graf.bollinger_hband()
             dados_grafico["Bollinger Inf."] = bb_graf.bollinger_lband()
 
+            # Remove os primeiros 200 dias de aquecimento para que todas as linhas comecem já alinhadas
+            dados_plot = dados_grafico.iloc[200:] if len(dados_grafico) > 200 else dados_grafico.dropna()
+
             st.line_chart(
-                dados_grafico[["Preço Fecho", "MME 20", "MME 50", "MME 200", "Bollinger Sup.", "Bollinger Inf."]],
+                dados_plot[["Preço Fecho", "MME 20", "MME 50", "MME 200", "Bollinger Sup.", "Bollinger Inf."]],
                 color=["#00FFAA", "#FFA500", "#FF4B4B", "#3399FF", "#888888", "#888888"],
                 height=550
             )
+
 else:
     st.info("Clique em **Executar Triagem Completa** acima para carregar os dados do mercado selecionado.")
 
