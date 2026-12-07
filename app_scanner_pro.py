@@ -475,26 +475,5 @@ with st.expander("💬 Enviar Opinião ou Sugestão (Versão Beta)"):
                     st.error("❌ Erro de ligação ao enviar o formulário.")
             else:
                 st.warning("⚠️ Por favor, selecione um valor ou escreva uma sugestão antes de enviar.") 
-           # Política de Privacidade e Proteção de Dados (RGPD)
-with st.expander("🔒 Política de Privacidade e Proteção de Dados (RGPD)"):
-    st.markdown("""
-    **1. Responsável pelo Tratamento**  
-    A plataforma **MarketScanner Pro** é gerida por **António Antunes**, com contacto através do e-mail **ascamell007@gmail.com**.
+           
 
-        **2. Dados Recolhidos e Finalidade**  
-    * **E-mail e Data de Registo:** Recolhidos exclusivamente para criar a sua conta de acesso, contabilizar o período experimental gratuito de 7 dias e gerir o estado da assinatura.  
-    * **Dados de Mercado e Credenciais Telegram:** Os dados de mercado são fornecidos automaticamente pela plataforma via API sem necessidade de credenciais externas do utilizador; eventuais credenciais Telegram opcionais são utilizadas apenas durante a sessão ativa no navegador e **não** são gravadas nas nossas bases de dados.  
-    * **Dados de Pagamento:** Caso subscreva um dos planos pagos (Mensal, Trimestral, Semestral ou Anual), o pagamento é processado diretamente pela **Stripe**; não armazenamos dados de cartões bancários.
-
-    **3. Localização dos Servidores e Transferência Internacional de Dados**  
-    A infraestrutura técnica da plataforma **MarketScanner Pro** encontra-se alojada em centros de dados seguros geridos por prestadores de serviços tecnológicos de referência mundial:  
-    * **Rede de Entrega e Segurança (CDN/DNS):** **Cloudflare, Inc.** (com pontos de presença na União Europeia, incluindo Lisboa, Portugal, e rede global Anycast).  
-    * **Processamento da Aplicação:** **Streamlit Community Cloud / Google Cloud Platform** (servidores localizados nos **Estados Unidos da América**).  
-    * **Base de Dados e Autenticação:** **Supabase / Amazon Web Services (AWS)** (servidores localizados na **União Europeia — Irlanda**, com encriptação em trânsito e em repouso).  
-
-    Sempre que ocorra transferência técnica de dados de sessão para fora do Espaço Económico Europeu (Estados Unidos da América), a mesma encontra-se devidamente salvaguardada ao abrigo da decisão de adequação da Comissão Europeia (**EU-U.S. Data Privacy Framework**) e das **Cláusulas Contratuais-Tipo (SCC)** aprovadas pela União Europeia, em plena conformidade com o Regulamento Geral sobre a Proteção de Dados (**RGPD — Regulamento (UE) 2016/679**).
-
-    **4. Direitos do Utilizador (RGPD)**  
-    Nos termos do Regulamento Geral sobre a Proteção de Dados (UE) 2016/679, pode solicitar a consulta, retificação ou eliminação definitiva da sua conta e respetivos dados a qualquer momento, enviando um e-mail para **ascamell007@gmail.com**.
-    """)
-     
