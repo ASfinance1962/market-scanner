@@ -166,6 +166,8 @@ def obter_dados_twelvedata(ticker, chave_api):
     dados = _consultar_api_td(ticker, chave_api.strip())
     if "values" not in dados:
         _consultar_api_td.clear()
+        if "message" in dados:
+            st.warning(f"⚠️ API ({ticker}): {dados['message']}")
         return pd.DataFrame()
     df = pd.DataFrame(dados["values"])
     df = df.iloc[::-1].reset_index(drop=True)
@@ -176,6 +178,7 @@ def obter_dados_twelvedata(ticker, chave_api):
     df.set_index("Date", inplace=True)
     time.sleep(8)
     return df
+
 
 mercado_escolhido = st.sidebar.selectbox("Selecione o Mercado:", list(mercados.keys()))
 
