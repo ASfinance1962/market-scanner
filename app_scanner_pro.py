@@ -396,12 +396,15 @@ if not df_res.empty:
 
             # Remove os primeiros 200 dias de aquecimento para que todas as linhas comecem já alinhadas
             dados_plot = dados_grafico.iloc[200:] if len(dados_grafico) > 200 else dados_grafico.dropna()
+            ultima_data = dados_plot.index[-1].strftime("%d/%m/%Y")
+            st.caption(f"📅 **Última vela disponível no gráfico:** {ultima_data}")
 
             fig_preco = px.line(
                 dados_plot,
                 y=["Preço Fecho", "MME 20", "MME 50", "MME 200", "Bollinger Sup.", "Bollinger Inf."],
                 color_discrete_sequence=["#00FFAA", "#FFA500", "#FF4B4B", "#3399FF", "#888888", "#888888"]
             )
+            fig_preco.update_traces(hovertemplate="%{y:.2f}")
             fig_preco.update_layout(
                 template="plotly_dark",
                 height=550,
@@ -412,6 +415,7 @@ if not df_res.empty:
             )
             fig_preco.update_xaxes(tickformat="%d/%m/%Y")
             st.plotly_chart(fig_preco, use_container_width=True, theme=None)
+
 
 
 else:
