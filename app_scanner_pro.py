@@ -356,10 +356,11 @@ if not df_res.empty:
         color_continuous_scale=["#ef4444", "#94a3b8", "#10b981"],
         color_continuous_midpoint=0,
         text_auto=".2f"
-    )
     fig_bar.update_traces(
+        width=0.4,
         hovertemplate="<b>%{x}</b><br>Variação: %{y:.2f}%<br>Data/Hora: " + agora_str + "<extra></extra>"
     )
+
     fig_bar.update_layout(
         template="plotly_dark",
         showlegend=False,
