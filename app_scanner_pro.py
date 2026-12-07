@@ -65,6 +65,30 @@ st.warning(
 
 st.title("📊 MarketScanner Pro — Rastreador Quantitativo Multi-Ativos")
 st.markdown("Analise rapidamente ações globais e criptomoedas com base em indicadores técnicos objetivos (dados diários para fins exclusivamente educacionais).")
+with st.expander("📜 Termos de Utilização e Política de Privacidade (RGPD)"):
+    st.markdown("""
+    ### Parte I — Termos e Condições de Utilização
+    **1. Objeto e Natureza Educacional:** O **MarketScanner Pro** é uma ferramenta tecnológica de triagem estatística e visualização de indicadores técnicos. Não presta consultoria financeira, gestão de carteiras nem recomendações de investimento (nos termos da CMVM e da Diretiva MiFID II).  
+    **2. Período Experimental e Subscrição:** Novos utilizadores usufruem de **7 dias de acesso gratuito** a contar da data de registo. Após esse período, o acesso contínuo requer a subscrição de um plano pago, cancelável a qualquer momento sem fidelização.  
+    **3. Limitação de Responsabilidade:** Os dados de mercado são fornecidos por terceiros (*Twelve Data*) "tal como estão". O titular da plataforma não se responsabiliza por eventuais atrasos de cotação, interrupções técnicas ou decisões financeiras tomadas pelo utilizador.
+
+    ---
+
+    ### Parte II — Política de Privacidade e Proteção de Dados (RGPD)
+    **1. Responsável pelo Tratamento:** A plataforma **MarketScanner Pro** é gerida por **António Antunes**, com contacto através do e-mail **ascamell007@gmail.com**.  
+    **2. Dados Recolhidos e Finalidade:**  
+    * **E-mail e Data de Registo:** Recolhidos exclusivamente para criar a sua conta de acesso, contabilizar o período experimental gratuito de 7 dias e gerir o estado da assinatura.  
+    * **Dados de Mercado e Credenciais Telegram:** Os dados de mercado são fornecidos automaticamente pela plataforma; eventuais credenciais Telegram opcionais são utilizadas apenas durante a sessão ativa no navegador e **não** são gravadas nas nossas bases de dados.  
+    * **Dados de Pagamento:** Caso subscreva um plano pago, o pagamento é processado diretamente pela **Stripe**; não armazenamos dados de cartões bancários.  
+    **3. Localização dos Servidores e Transferência Internacional de Dados:**  
+    * **CDN/DNS:** **Cloudflare, Inc.** (pontos de presença na UE, incluindo Lisboa, Portugal).  
+    * **Aplicação:** **Streamlit Community Cloud / Google Cloud Platform** (EUA, salvaguardado pelo *EU-U.S. Data Privacy Framework* e Cláusulas Contratuais-Tipo da UE).  
+    * **Base de Dados e Autenticação:** **Supabase / AWS** (União Europeia — Irlanda, com encriptação em trânsito e em repouso).  
+    **4. Direitos do Utilizador (RGPD):** Nos termos do Regulamento (UE) 2016/679, pode solicitar a consulta, retificação ou eliminação definitiva da sua conta e respetivos dados a qualquer momento para **ascamell007@gmail.com**.
+    """)
+
+# --- CONFIGURAÇÃO SUPABASE (7 DIAS GRÁTIS POR UTILIZADOR) ---
+
 # --- CONFIGURAÇÃO SUPABASE (7 DIAS GRÁTIS POR UTILIZADOR) ---
 SUPABASE_URL = "https://arviymkprercxnlpauax.supabase.co"
 SUPABASE_KEY = "sb_publishable_8oB1oixZbqZnW7fPobAVwA_XcadD2Cy"
