@@ -423,7 +423,9 @@ if not df_res.empty:
 
                 hovermode="x unified"
             )
-            fig_preco.update_xaxes(tickformat="%d/%m/%Y")
+            datas_eixo = [dados_plot.index[i] for i in [0, len(dados_plot)//4, len(dados_plot)//2, (3*len(dados_plot))//4, -1]]
+            fig_preco.update_xaxes(tickmode="array", tickvals=datas_eixo, ticktext=[d.strftime("%d/%m/%Y") for d in datas_eixo])
+
             st.plotly_chart(fig_preco, use_container_width=True, theme=None)
 
 
