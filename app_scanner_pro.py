@@ -159,7 +159,7 @@ mercados = {
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _consultar_api_td(ticker, chave_api):
-    url = "https://api.twelvedata.com" + f"/time_series?symbol={ticker}&interval=1day&outputsize=220&apikey={chave_api}"
+    url = "https://api.twelvedata.com" + f"/time_series?symbol={ticker}&interval=1day&outputsize=400&apikey={chave_api}"
     return requests.get(url, timeout=15).json()
 
 def obter_dados_twelvedata(ticker, chave_api):
