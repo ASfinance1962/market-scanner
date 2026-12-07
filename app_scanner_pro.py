@@ -418,7 +418,8 @@ if not df_res.empty:
                 xaxis_title="Data",
                 yaxis_title="Preço",
                 legend_title="",
-                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, itemclick=False, itemdoubleclick=False),
+
 
                 hovermode="x unified"
             )
