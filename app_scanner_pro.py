@@ -172,6 +172,7 @@ def obter_dados_twelvedata(ticker, chave_api):
     for col in ["open", "high", "low", "close"]:
         df[col] = df[col].astype(float)
     df.rename(columns={"open": "Open", "high": "High", "low": "Low", "close": "Close", "datetime": "Date"}, inplace=True)
+    df["Date"] = pd.to_datetime(df["Date"])
     df.set_index("Date", inplace=True)
     time.sleep(8)
     return df
