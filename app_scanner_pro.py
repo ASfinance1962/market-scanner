@@ -161,11 +161,13 @@ if dados_perfil.data:
 
 st.sidebar.markdown("---")
 api_key = st.secrets.get("TWELVE_DATA_API_KEY", "")
+api_key_ms = st.secrets.get("MARKETSTACK_API_KEY", "")
 if not api_key:
     st.warning("🔑 Cole a sua **API Key gratuita da Twelve Data** na barra lateral para carregar os dados de mercado.")
     st.stop()
 # Barra Lateral (Configurações do Usuário)
 st.sidebar.header("⚙️ Configurações da Triagem")
+
 
 mercados = {
     "EUA (NASDAQ Tech)": ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN", "META", "TSLA", "AMD"],
