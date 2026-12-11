@@ -174,14 +174,15 @@ mercados = {
     "EUA (NYSE Blue Chips)": ["JPM", "V", "MA", "JNJ", "WMT", "PG", "DIS", "KO"],
     "ETFs & Índices EUA": ["SPY", "QQQ", "DIA", "IWM", "EEM", "GLD"],
     "Criptomoedas": ["BTC/USD", "ETH/USD", "SOL/USD", "BNB/USD", "XRP/USD", "ADA/USD"],
-    "Euronext Lisboa (PSI - Plano Pro)": ["EDP:ELI", "GALP:ELI", "JMT:ELI", "BCP:ELI", "NOS:ELI", "SON:ELI", "RENE:ELI", "ALTR:ELI"],
-    "Londres (FTSE 100 - Plano Pro)": ["SHEL:LSE", "AZN:LSE", "HSBA:LSE", "ULVR:LSE", "BP:LSE", "RIO:LSE"],
-    "Paris (CAC 40 - Plano Pro)": ["MC:EPA", "OR:EPA", "TTE:EPA", "AIR:EPA", "SAN:EPA", "BNP:EPA"],
-    "Madrid (IBEX 35 - Plano Pro)": ["SAN:BME", "ITX:BME", "IBE:BME", "BBVA:BME", "TEF:BME", "REP:BME"],
-    "Frankfurt (DAX 40 - Plano Pro)": ["SAP:XETR", "SIE:XETR", "ALV:XETR", "DTE:XETR", "MBG:XETR", "BMW:XETR"],
-    "Brasil (B3 - Plano Pro)": ["PETR4:BVMF", "VALE3:BVMF", "ITUB4:BVMF", "BBDC4:BVMF", "BBAS3:BVMF", "WEGE3:BVMF"],
+    "Portugal (PSI — Euronext Lisboa)": ["EDP.XLIS", "GALP.XLIS", "JMT.XLIS", "BCP.XLIS", "NOS.XLIS", "SON.XLIS", "RENE.XLIS", "ALTR.XLIS"],
+    "Reino Unido (FTSE 100)": ["SHEL.XLON", "AZN.XLON", "HSBA.XLON", "ULVR.XLON", "BP.XLON", "RIO.XLON"],
+    "França (CAC 40)": ["MC.XPAR", "OR.XPAR", "TTE.XPAR", "AIR.XPAR", "SAN.XPAR", "BNP.XPAR"],
+    "Espanha (IBEX 35)": ["SAN.XMAD", "ITX.XMAD", "IBE.XMAD", "BBVA.XMAD", "TEF.XMAD", "REP.XMAD"],
+    "Alemanha (DAX 40)": ["SAP.XETR", "SIE.XETR", "ALV.XETR", "DTE.XETR", "MBG.XETR", "BMW.XETR"],
+    "Brasil (B3)": ["PETR4.BVMF", "VALE3.BVMF", "ITUB4.BVMF", "BBDC4.BVMF", "BBAS3.BVMF", "WEGE3.BVMF"],
     "Lista Personalizada": []
 }
+
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _consultar_api_td(ticker, chave_api):
@@ -204,6 +205,63 @@ def obter_dados_twelvedata(ticker, chave_api):
     df.set_index("Date", inplace=True)
     time.sleep(8)
     return df
+@st.cache_data(ttl=14400, show_spinner=False)
+def _consultar_api_ms(ticker, chave_ms):
+    url = "http://api." + "marketstack.com" + f"/v1/eod?access_key={chave_ms}&symbols={ticker}&limit=300"
+    return requests.get(url, timeout=15).json()
+
+
+def obter_dados_marketstack(ticker, chave_ms):
+    if not chave_ms:
+        st.warning("⚠️ Chave MARKETSTACK_API_KEY não configurada nos Secrets.")
+        return pd.DataFrame()
+    dados = _consultar_api_ms(ticker, chave_ms.strip())
+    if "data" not in dados or not dados["data"]:
+        _consultar_api_ms.clear()
+        if "error" in dados:
+            st.warning(f"⚠️ Marketstack ({ticker}): {dados['error'].get('message', 'Erro na API')}")
+        return pd.DataFrame()
+    df = pd.DataFrame(dados["data"])
+    df = df.iloc[::-1].reset_index(drop=True)
+    df.rename(columns={"open": "Open", "high": "High", "low": "Low", "close": "Close", "date": "Date"}, inplace=True)
+    for col in ["Open", "High", "Low", "Close"]:
+        df[col] = df[col].astype(float)
+    df["Date"] = pd.to_datetime(df["Date"]).dt.tz_localize(None)
+    df.set_index("Date", inplace=True)
+    return df
+
+@st.cache_data(ttl=14400, show_spinner=False)
+def _consultar_api_ms(ticker, chave_ms):
+    url = "http://api." + "marketstack.com" + f"/v1/eod?access_key={chave_ms}&symbols={ticker}&limit=300"
+    return requests.get(url, timeout=15).json()
+
+
+def obter_dados_marketstack(ticker, chave_ms):
+    if not chave_ms:
+        st.warning("⚠️ Chave MARKETSTACK_API_KEY não configurada nos Secrets.")
+        return pd.DataFrame()
+    dados = _consultar_api_ms(ticker, chave_ms.strip())
+    if "data" not in dados or not dados["data"]:
+        _consultar_api_ms.clear()
+        if "error" in dados:
+            st.warning(f"⚠️ Marketstack ({ticker}): {dados['error'].get('message', 'Erro na API')}")
+        return pd.DataFrame()
+    df = pd.DataFrame(dados["data"])
+    df = df.iloc[::-1].reset_index(drop=True)
+    df.rename(columns={"open": "Open", "high": "High", "low": "Low", "close": "Close", "date": "Date"}, inplace=True)
+    for col in ["Open", "High", "Low", "Close"]:
+        df[col] = df[col].astype(float)
+    df["Date"] = pd.to_datetime(df["Date"]).dt.tz_localize(None)
+    df.set_index("Date", inplace=True)
+    return df
+
+def obter_dados_ativo(ticker, chave_td, chave_ms):
+    sufixos_europa = (".XLIS", ".XLON", ".XPAR", ".XMAD", ".XETR", ".XAMS", ".XMIL", ".XBRU")
+    if ticker.upper().endswith(sufixos_europa):
+        return obter_dados_marketstack(ticker, chave_ms)
+    return obter_dados_twelvedata(ticker, chave_td)
+
+    
 
 
 mercado_escolhido = st.sidebar.selectbox("Selecione o Mercado:", list(mercados.keys()))
@@ -239,7 +297,8 @@ def analisar_ativos(tickers):
 
     for i, ticker in enumerate(tickers):
         try:
-            df = obter_dados_twelvedata(ticker, api_key)
+            df = obter_dados_ativo(ticker, api_key, api_key_ms)
+
             if df.empty or len(df) < 200:
                 barra_progresso.progress((i + 1) / total)
                 continue
@@ -416,7 +475,8 @@ if not df_res.empty:
     )
 
     if ativo_escolhido:
-        dados_grafico = obter_dados_twelvedata(ativo_escolhido, api_key)
+        dados_grafico = obter_dados_ativo(ativo_escolhido, api_key, api_key_ms)
+
         if not dados_grafico.empty:
             dados_grafico["Preço Fecho"] = dados_grafico["Close"]
             dados_grafico["MME 20"] = dados_grafico["Close"].ewm(span=20, adjust=False).mean()
