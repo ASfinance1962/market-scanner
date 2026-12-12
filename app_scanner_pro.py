@@ -175,7 +175,6 @@ mercados = {
     "ETFs & Índices EUA": ["SPY", "QQQ", "DIA", "IWM", "EEM", "GLD"],
     "Criptomoedas": ["BTC/USD", "ETH/USD", "SOL/USD", "BNB/USD", "XRP/USD", "ADA/USD"],
     "Portugal (PSI — Euronext Lisboa)": ["EDP.XLIS", "GALP.XLIS", "JMT.XLIS", "BCP.XLIS", "NOS.XLIS", "SON.XLIS", "RENE.XLIS", "ALTR.XLIS"],
-    "Reino Unido (FTSE 100)": ["SHEL.L", "AZN.L", "HSBA.L", "ULVR.L", "BP.L", "RIO.L"],
     "França (CAC 40)": ["MC.XPAR", "OR.XPAR", "TTE.XPAR", "AIR.XPAR", "SAN.XPAR", "BNP.XPAR"],
     "Espanha (IBEX 35)": ["SAN.BMEX", "ITX.BMEX", "IBE.BMEX", "BBVA.BMEX", "TEF.BMEX", "REP.BMEX"],
     "Alemanha (DAX 40)": ["SAP.XETR", "SIE.XETR", "ALV.XETR", "DTE.XETR", "MBG.XETR", "BMW.XETR"],
