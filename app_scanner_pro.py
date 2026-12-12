@@ -473,6 +473,12 @@ if not df_res.empty:
         df_res["Ativo"].tolist()
     )
 
+    col_s1, col_s2 = st.columns(2)
+    with col_s1:
+        stop_manual = st.number_input("🛑 Stop Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
+    with col_s2:
+        alvo_manual = st.number_input("🎯 Preço Alvo Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
+
     if ativo_escolhido:
         dados_grafico = obter_dados_ativo(ativo_escolhido, api_key, api_key_ms)
 
@@ -511,7 +517,13 @@ if not df_res.empty:
             datas_eixo = [dados_plot.index[i] for i in [0, len(dados_plot)//4, len(dados_plot)//2, (3*len(dados_plot))//4, -1]]
             fig_preco.update_xaxes(tickmode="array", tickvals=datas_eixo, ticktext=[d.strftime("%d/%m/%Y") for d in datas_eixo])
 
+            if stop_manual > 0:
+                fig_preco.add_hline(y=stop_manual, line_dash="dash", line_color="#ef4444", annotation_text=f"Stop: {stop_manual:.2f}", annotation_position="bottom right")
+            if alvo_manual > 0:
+                fig_preco.add_hline(y=alvo_manual, line_dash="dash", line_color="#10b981", annotation_text=f"Alvo: {alvo_manual:.2f}", annotation_position="top right")
+
             st.plotly_chart(fig_preco, use_container_width=True, theme=None)
+
 
 
 
