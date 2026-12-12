@@ -475,6 +475,13 @@ if not df_res.empty:
 
     col_s1, col_s2 = st.columns(2)
     with col_s1:
+        stop_manual = st.number_input("🛑 Stop Manual (use ponto, ex: 12.50):", min_value=0.0, value=0.0, step=0.01, format="%.2f", key="stop_manual_input")
+    with col_s2:
+        alvo_manual = st.number_input("🎯 Preço Alvo Manual (use ponto, ex: 18.00):", min_value=0.0, value=0.0, step=0.01, format="%.2f", key="alvo_manual_input")
+
+
+    col_s1, col_s2 = st.columns(2)
+    with col_s1:
         stop_manual = st.number_input("🛑 Stop Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
     with col_s2:
         alvo_manual = st.number_input("🎯 Preço Alvo Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
