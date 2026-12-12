@@ -256,7 +256,7 @@ def obter_dados_marketstack(ticker, chave_ms):
     return df
 
 def obter_dados_ativo(ticker, chave_td, chave_ms):
-    sufixos_europa = (".XLIS", ".XLON", ".XPAR", ".XMAD", ".XETR", ".XAMS", ".XMIL", ".XBRU")
+    sufixos_europa = (".XLIS", ".XLON", ".XPAR", ".XMAD", ".XETR", ".XAMS", ".XMIL", ".XBRU", ".BVMF")
     if ticker.upper().endswith(sufixos_europa):
         return obter_dados_marketstack(ticker, chave_ms)
     return obter_dados_twelvedata(ticker, chave_td)
