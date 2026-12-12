@@ -177,7 +177,7 @@ mercados = {
     "Portugal (PSI — Euronext Lisboa)": ["EDP.XLIS", "GALP.XLIS", "JMT.XLIS", "BCP.XLIS", "NOS.XLIS", "SON.XLIS", "RENE.XLIS", "ALTR.XLIS"],
     "Reino Unido (FTSE 100)": ["SHEL.XLON", "AZN.XLON", "HSBA.XLON", "ULVR.XLON", "BP.XLON", "RIO.XLON"],
     "França (CAC 40)": ["MC.XPAR", "OR.XPAR", "TTE.XPAR", "AIR.XPAR", "SAN.XPAR", "BNP.XPAR"],
-    "Espanha (IBEX 35)": ["SAN.XMAD", "ITX.XMAD", "IBE.XMAD", "BBVA.XMAD", "TEF.XMAD", "REP.XMAD"],
+    "Espanha (IBEX 35)": ["SAN.BMEX", "ITX.BMEX", "IBE.BMEX", "BBVA.BMEX", "TEF.BMEX", "REP.BMEX"],
     "Alemanha (DAX 40)": ["SAP.XETR", "SIE.XETR", "ALV.XETR", "DTE.XETR", "MBG.XETR", "BMW.XETR"],
     "Brasil (B3)": ["PETR4.BVMF", "VALE3.BVMF", "ITUB4.BVMF", "BBDC4.BVMF", "BBAS3.BVMF", "WEGE3.BVMF"],
     "Lista Personalizada": []
@@ -256,7 +256,7 @@ def obter_dados_marketstack(ticker, chave_ms):
     return df
 
 def obter_dados_ativo(ticker, chave_td, chave_ms):
-    sufixos_europa = (".XLIS", ".XLON", ".XPAR", ".XMAD", ".XETR", ".XAMS", ".XMIL", ".XBRU", ".BVMF")
+    sufixos_europa = (".XLIS", ".XLON", ".XPAR", ".XMAD", ".BMEX", ".XETR", ".XAMS", ".XMIL", ".XBRU", ".BVMF")
     if ticker.upper().endswith(sufixos_europa):
         return obter_dados_marketstack(ticker, chave_ms)
     return obter_dados_twelvedata(ticker, chave_td)
