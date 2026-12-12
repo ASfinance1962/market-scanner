@@ -179,7 +179,7 @@ mercados = {
     "França (CAC 40)": ["MC.XPAR", "OR.XPAR", "TTE.XPAR", "AIR.XPAR", "SAN.XPAR", "BNP.XPAR"],
     "Espanha (IBEX 35)": ["SAN.BMEX", "ITX.BMEX", "IBE.BMEX", "BBVA.BMEX", "TEF.BMEX", "REP.BMEX"],
     "Alemanha (DAX 40)": ["SAP.XETR", "SIE.XETR", "ALV.XETR", "DTE.XETR", "MBG.XETR", "BMW.XETR"],
-    "Brasil (B3)": ["PETR4.BVMF", "VALE3.BVMF", "ITUB4.BVMF", "BBDC4.BVMF", "BBAS3.BVMF", "WEGE3.BVMF"],
+    "Brasil (B3)": ["VALE3.BVMF", "BBAS3.BVMF", "WEGE3.BVMF", "ABEV3.BVMF", "RENT3.BVMF", "B3SA3.BVMF"],
     "Lista Personalizada": []
 }
 
