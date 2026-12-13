@@ -229,39 +229,11 @@ def obter_dados_marketstack(ticker, chave_ms):
     df.set_index("Date", inplace=True)
     return df
 
-@st.cache_data(ttl=14400, show_spinner=False)
-def _consultar_api_ms(ticker, chave_ms):
-    url = "http://api." + "marketstack.com" + f"/v1/eod?access_key={chave_ms}&symbols={ticker}&limit=300"
-    return requests.get(url, timeout=15).json()
-
-
-def obter_dados_marketstack(ticker, chave_ms):
-    if not chave_ms:
-        st.warning("⚠️ Chave MARKETSTACK_API_KEY não configurada nos Secrets.")
-        return pd.DataFrame()
-    dados = _consultar_api_ms(ticker, chave_ms.strip())
-    if "data" not in dados or not dados["data"]:
-        _consultar_api_ms.clear()
-        if "error" in dados:
-            st.warning(f"⚠️ Marketstack ({ticker}): {dados['error'].get('message', 'Erro na API')}")
-        return pd.DataFrame()
-    df = pd.DataFrame(dados["data"])
-    df = df.iloc[::-1].reset_index(drop=True)
-    df.rename(columns={"open": "Open", "high": "High", "low": "Low", "close": "Close", "date": "Date"}, inplace=True)
-    for col in ["Open", "High", "Low", "Close"]:
-        df[col] = df[col].astype(float)
-    df["Date"] = pd.to_datetime(df["Date"]).dt.tz_localize(None)
-    df.set_index("Date", inplace=True)
-    return df
-
 def obter_dados_ativo(ticker, chave_td, chave_ms):
     sufixos_europa = (".XLIS", ".XLON", ".L", ".XPAR", ".XMAD", ".BMEX", ".XETR", ".XAMS", ".XMIL", ".XBRU", ".BVMF")
     if ticker.upper().endswith(sufixos_europa):
         return obter_dados_marketstack(ticker, chave_ms)
-    return obter_dados_twelvedata(ticker, chave_td)
-
-    
-
+    return obter_dados_twelvedata(ticker, chave_td) 
 
 mercado_escolhido = st.sidebar.selectbox("Selecione o Mercado:", list(mercados.keys()))
 
@@ -406,30 +378,6 @@ if not df_res.empty:
         mime="text/csv"
     )
 
-
-    # Botão para enviar alertas técnicos para o Telegram
-    if tg_token and tg_chat_id:
-        if st.button("📲 Enviar Alertas Técnicos para o Telegram"):
-            sinais = df_res[df_res["Leitura Estatística"] != "⚪ Neutro / Consolidação"]
-            if sinais.empty:
-                mensagem = f"📊 *MarketScanner Pro ({mercado_escolhido})*\nNenhum ativo fora da zona neutra hoje."
-            else:
-                linhas = [f"🚨 *Alertas Técnicos — {mercado_escolhido}*\n"]
-                for _, row in sinais.iterrows():
-                    linhas.append(f"• *{row['Ativo']}*: {row['Leitura Estatística']} | Preço: {row['Preço Ref.']} | RSI: {row['RSI (14)']} | Stop: {row['Ref. Stop (ATR)']} | Alvo: {row['Ref. Alvo (ATR)']}")
-                linhas.append("\n_Nota: Triagem estatística educacional (não constitui recomendação)._")
-                mensagem = "\n".join(linhas)
-
-            resp_tg = requests.post(
-                             "https://api.telegram.org" + f"/bot{tg_token}/sendMessage",
-
-                data={"chat_id": tg_chat_id, "text": mensagem, "parse_mode": "Markdown"}
-            )
-            if resp_tg.status_code == 200:
-                st.success("✅ Alertas enviados com sucesso para o seu Telegram!")
-            else:
-                st.error("❌ Erro ao enviar para o Telegram. Verifique o Token e o Chat ID.")
-
     # Gráfico de Barras de Variação Diária
     st.markdown("---")
     st.subheader("📊 Comparação de Variação Diária (%)")
@@ -472,19 +420,47 @@ if not df_res.empty:
         "Selecione um ativo da tabela acima para visualizar o preço e as médias móveis:",
         df_res["Ativo"].tolist()
     )
-
     col_s1, col_s2 = st.columns(2)
     with col_s1:
         stop_manual = st.number_input("🛑 Stop Manual (use ponto, ex: 12.50):", min_value=0.0, value=0.0, step=0.01, format="%.2f", key="stop_manual_input")
     with col_s2:
         alvo_manual = st.number_input("🎯 Preço Alvo Manual (use ponto, ex: 18.00):", min_value=0.0, value=0.0, step=0.01, format="%.2f", key="alvo_manual_input")
 
+    if stop_manual > 0 or alvo_manual > 0:
+        if st.button(f"🔔 Guardar Alerta Automático no Telegram ({ativo_escolhido})"):
+            if not tg_token or not tg_chat_id:
+                st.warning("⚠️ Preencha primeiro o **Token do Bot** e o **Chat ID do Telegram** na barra lateral.")
+            else:
+                try:
+                    supabase.table("alertas_preco").insert({
+                        "email": perfil["email"],
+                        "ticker": ativo_escolhido,
+                        "stop_preco": float(stop_manual),
+                        "alvo_preco": float(alvo_manual),
+                        "telegram_token": tg_token.strip(),
+                        "telegram_chat_id": tg_chat_id.strip(),
+                        "ativo": True
+                    }).execute()
+                    st.success(f"✅ Alerta guardado para **{ativo_escolhido}**! Será notificado no Telegram assim que o preço tocar no Stop ou Alvo.")
+                except Exception as e:
+                    st.error(f"Erro ao guardar alerta: {e}")
 
-    col_s1, col_s2 = st.columns(2)
-    with col_s1:
-        stop_manual = st.number_input("🛑 Stop Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
-    with col_s2:
-        alvo_manual = st.number_input("🎯 Preço Alvo Manual (0 = ocultar):", min_value=0.0, value=0.0, step=0.1, format="%.2f")
+    with st.expander("📋 Os Meus Alertas Automáticos Ativos (Telegram)"):
+        try:
+            resp_alertas = supabase.table("alertas_preco").select("*").eq("email", perfil["email"]).eq("ativo", True).execute()
+            if resp_alertas.data:
+                for al in resp_alertas.data:
+                    col_al1, col_al2 = st.columns([4, 1])
+                    with col_al1:
+                        st.write(f"🔔 **{al['ticker']}** | Stop: `{al['stop_preco']}` | Alvo: `{al['alvo_preco']}`")
+                    with col_al2:
+                        if st.button("🗑️ Apagar", key=f"del_{al['id']}"):
+                            supabase.table("alertas_preco").delete().eq("id", al["id"]).execute()
+                            st.rerun()
+            else:
+                st.info("Ainda não tem alertas automáticos ativos. Defina um Stop ou Alvo acima e clique em Guardar.")
+        except Exception as e:
+            st.caption(f"Não foi possível carregar os alertas: {e}")
 
     if ativo_escolhido:
         dados_grafico = obter_dados_ativo(ativo_escolhido, api_key, api_key_ms)
