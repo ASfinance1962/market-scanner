@@ -433,7 +433,7 @@ if not df_res.empty:
             else:
                 try:
                     supabase.table("alertas_preco").insert({
-                        "email": perfil["email"],
+                        "email": st.session_state["utilizador"].email,
                         "ticker": ativo_escolhido,
                         "stop_preco": float(stop_manual),
                         "alvo_preco": float(alvo_manual),
@@ -447,8 +447,8 @@ if not df_res.empty:
 
     with st.expander("📋 Os Meus Alertas Automáticos Ativos (Telegram)"):
         try:
-            resp_alertas = supabase.table("alertas_preco").select("*").eq("email", perfil["email"]).eq("ativo", True).execute()
-            if resp_alertas.data:
+            resp_alertas = supabase.table("alertas_preco").select("*").eq("email", st.session_state["utilizador"].email).eq("ativo", True).execute()
+            if resp_alertas.data:         
                 for al in resp_alertas.data:
                     col_al1, col_al2 = st.columns([4, 1])
                     with col_al1:
