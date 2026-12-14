@@ -56,13 +56,15 @@ def main():
         if motivo:
             msg = f"🔔 *Alerta MarketScanner Pro*\n\n{motivo}"
             url_tg = "https://api." + "telegram.org" + f"/bot{al['telegram_token']}/sendMessage"
-            requests.post(
+            resp_tg = requests.post(
                 url_tg,
                 data={"chat_id": al["telegram_chat_id"], "text": msg, "parse_mode": "Markdown"},
                 timeout=10
             )
-            supabase.table("alertas_preco").update({"ativo": False}).eq("id", al["id"]).execute()
-            print(f"Alerta disparado para {ticker} ({al['email']})")
+            print("Resposta Telegram:", resp_tg.status_code, resp_tg.text)
+            if resp_tg.status_code == 200:
+                supabase.table("alertas_preco").update({"ativo": False}).eq("id", al["id"]).execute()
+                print(f"Alerta disparado com sucesso para {ticker} ({al['email']})")
 
 if __name__ == "__main__":
     main()
