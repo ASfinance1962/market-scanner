@@ -70,7 +70,7 @@ with st.expander("📜 Termos de Utilização e Política de Privacidade (RGPD)"
     ### Parte I — Termos e Condições de Utilização
     **1. Objeto e Natureza Educacional:** O **MarketScanner Pro** é uma ferramenta tecnológica de triagem estatística e visualização de indicadores técnicos. Não presta consultoria financeira, gestão de carteiras nem recomendações de investimento (nos termos da CMVM e da Diretiva MiFID II).  
     **2. Período Experimental e Subscrição:** Novos utilizadores usufruem de **7 dias de acesso gratuito** a contar da data de registo. Após esse período, o acesso contínuo requer a subscrição de um plano pago, cancelável a qualquer momento sem fidelização.  
-    **3. Limitação de Responsabilidade:** Os dados de mercado são fornecidos por terceiros (*Twelve Data*) "tal como estão". O titular da plataforma não se responsabiliza por eventuais atrasos de cotação, interrupções técnicas ou decisões financeiras tomadas pelo utilizador.
+    **3. Limitação de Responsabilidade:** Os dados de mercado são fornecidos por terceiros (*Twelve Data* e *Marketstack*) "tal como estão". O titular da plataforma não se responsabiliza por eventuais atrasos de cotação, interrupções técnicas ou decisões financeiras tomadas pelo utilizador.
 
     ---
 
@@ -78,14 +78,16 @@ with st.expander("📜 Termos de Utilização e Política de Privacidade (RGPD)"
     **1. Responsável pelo Tratamento:** A plataforma **MarketScanner Pro** é gerida por **António Antunes**, com contacto através do e-mail **ascamell007@gmail.com**.  
     **2. Dados Recolhidos e Finalidade:**  
     * **E-mail e Data de Registo:** Recolhidos exclusivamente para criar a sua conta de acesso, contabilizar o período experimental gratuito de 7 dias e gerir o estado da assinatura.  
-    * **Dados de Mercado e Credenciais Telegram:** Os dados de mercado são fornecidos automaticamente pela plataforma; eventuais credenciais Telegram opcionais são utilizadas apenas durante a sessão ativa no navegador e **não** são gravadas nas nossas bases de dados.  
+    * **Alertas Automáticos e Credenciais Telegram (Opcional):** Caso o utilizador opte por guardar alertas automáticos de preço, o ticker, os valores de Stop/Alvo, o Token do Bot e o Chat ID do Telegram são armazenados na nossa base de dados exclusivamente para verificar as cotações em segundo plano e enviar as notificações solicitadas. O utilizador pode apagar os seus alertas a qualquer momento diretamente na plataforma.  
     * **Dados de Pagamento:** Caso subscreva um plano pago, o pagamento é processado diretamente pela **Stripe**; não armazenamos dados de cartões bancários.  
-    **3. Localização dos Servidores e Transferência Internacional de Dados:**  
+    **3. Localização dos Servidores e Subcontratantes (RGPD):**  
     * **CDN/DNS:** **Cloudflare, Inc.** (pontos de presença na UE, incluindo Lisboa, Portugal).  
-    * **Aplicação:** **Streamlit Community Cloud / Google Cloud Platform** (EUA, salvaguardado pelo *EU-U.S. Data Privacy Framework* e Cláusulas Contratuais-Tipo da UE).  
+    * **Aplicação Web:** **Streamlit Community Cloud / Google Cloud Platform** (EUA, salvaguardado pelo *EU-U.S. Data Privacy Framework* e Cláusulas Contratuais-Tipo da UE).  
     * **Base de Dados e Autenticação:** **Supabase / AWS** (União Europeia — Irlanda, com encriptação em trânsito e em repouso).  
+    * **Processamento de Alertas Agendados:** **GitHub Actions (GitHub, Inc. / Microsoft)** e **cron-job.org** (União Europeia — Alemanha), utilizados exclusivamente para executar a verificação periódica de alertas ativos.  
     **4. Direitos do Utilizador (RGPD):** Nos termos do Regulamento (UE) 2016/679, pode solicitar a consulta, retificação ou eliminação definitiva da sua conta e respetivos dados a qualquer momento para **ascamell007@gmail.com**.
     """)
+
 
 # --- CONFIGURAÇÃO SUPABASE (7 DIAS GRÁTIS POR UTILIZADOR) ---
 
