@@ -95,7 +95,10 @@ with st.expander("📜 Termos de Utilização e Política de Privacidade (RGPD)"
 # --- CONFIGURAÇÃO SUPABASE (7 DIAS GRÁTIS POR UTILIZADOR) ---
 SUPABASE_URL = "https://arviymkprercxnlpauax.supabase.co"
 SUPABASE_KEY = "sb_publishable_8oB1oixZbqZnW7fPobAVwA_XcadD2Cy"
-LINK_PAGAMENTO_STRIPE = "https://stripe.com"
+LINK_STRIPE_MENSAL = "https://stripe.com"
+LINK_STRIPE_TRIMESTRAL = "https://stripe.com"
+LINK_STRIPE_ANUAL = "https://stripe.com"
+
 
 try:
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
@@ -147,23 +150,40 @@ if not st.session_state["utilizador"]:
 user_id = st.session_state["utilizador"].id
 dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
 
-if dados_perfil.data:
-    perfil = dados_perfil.data[0]
-    data_criacao = datetime.fromisoformat(perfil["criado_em"].replace("Z", "+00:00"))
-    dias_passados = (datetime.now(timezone.utc) - data_criacao).days
-    dias_restantes = max(0, 7 - dias_passados)
-    e_assinante = perfil["assinante"]
-    st.sidebar.success(f"👤 {perfil['email']}")
-    if st.sidebar.button("Terminar Sessão"):
-        st.session_state["utilizador"] = None
-        st.rerun()
+if not dados_perfil.data:
+    email_atual = st.session_state["utilizador"].email
+    supabase.table("perfis").insert({"id": user_id, "email": email_atual}).execute()
+    dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
 
-    if not e_assinante and dias_passados >= 7:
-        st.error("🔒 **O seu período experimental gratuito de 7 dias terminou.**")
-        st.markdown(f"Para continuar a utilizar o **MarketScanner Pro** sem limites, ative a sua assinatura mensal aqui:\n\n👉 **[Subscrever Plano Mensal]({LINK_PAGAMENTO_STRIPE})**")
-        st.stop()
-    elif not e_assinante:
-        st.info(f"⏳ **Período Experimental:** Restam **{dias_restantes} dia(s)** de acesso gratuito.")
+perfil = dados_perfil.data[0]
+data_criacao = datetime.fromisoformat(perfil["criado_em"].replace("Z", "+00:00"))
+dias_passados = (datetime.now(timezone.utc) - data_criacao).days
+dias_restantes = max(0, 7 - dias_passados)
+e_assinante = perfil["assinante"]
+st.sidebar.success(f"👤 {perfil['email']}")
+if st.sidebar.button("Terminar Sessão"):
+    st.session_state["utilizador"] = None
+    st.rerun()
+
+if not e_assinante and dias_passados >= 7:
+    st.error("🔒 **O seu período experimental gratuito de 7 dias terminou.**")
+    st.markdown("Escolha um dos planos abaixo para continuar a utilizar o **MarketScanner Pro** sem limites (cancelamento livre a qualquer momento):")
+
+    col_p1, col_p2, col_p3 = st.columns(3)
+    with col_p1:
+        st.info("📅 **Plano Mensal**")
+        st.link_button("👉 Subscrever Mensal", f"{LINK_STRIPE_MENSAL}?prefilled_email={perfil['email']}", use_container_width=True)
+    with col_p2:
+        st.success("⭐ **Plano Trimestral**")
+        st.link_button("👉 Subscrever Trimestral", f"{LINK_STRIPE_TRIMESTRAL}?prefilled_email={perfil['email']}", use_container_width=True)
+    with col_p3:
+        st.warning("🏆 **Plano Anual (Melhor Valor)**")
+        st.link_button("👉 Subscrever Anual", f"{LINK_STRIPE_ANUAL}?prefilled_email={perfil['email']}", use_container_width=True)
+
+    st.stop()
+elif not e_assinante:
+    st.info(f"⏳ **Período Experimental:** Restam **{dias_restantes} dia(s)** de acesso gratuito.")
+
 
 st.sidebar.markdown("---")
 api_key = st.secrets.get("TWELVE_DATA_API_KEY", "")
