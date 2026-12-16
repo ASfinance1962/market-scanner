@@ -13,8 +13,9 @@ st.set_page_config(
     page_title="MarketScanner Pro",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
+
 
 st.markdown(
     """
@@ -106,39 +107,42 @@ if "utilizador" not in st.session_state:
     st.session_state["utilizador"] = None
 
 if not st.session_state["utilizador"]:
-    st.sidebar.header("🔐 Acesso à Plataforma")
-    aba = st.sidebar.radio("Escolha uma opção:", ["Criar Conta (7 Dias Grátis)", "Entrar"])
-    email = st.sidebar.text_input("E-mail:")
-    password = st.sidebar.text_input("Palavra-passe (mín. 6 caracteres):", type="password")
+    st.info("👋 **Bem-vindo ao MarketScanner Pro!** Inicie sessão ou crie a sua conta gratuita abaixo para aceder aos **Gráficos, Médias Móveis e Bandas de Bollinger** (7 dias grátis).")
 
-    if aba == "Criar Conta (7 Dias Grátis)":
-        aceito_termos = st.sidebar.checkbox(
-            "Ao criar uma conta, concordo com os Termos e Condições, o Aviso Legal e a Política de Privacidade."
-        )
-        if st.sidebar.button("Começar Teste Gratuito de 7 Dias", type="primary"):
-            if not aceito_termos:
-                st.sidebar.warning("⚠️ Assinale a caixa acima para aceitar os Termos e Condições e a Política de Privacidade.")
-            else:
+    col_login1, col_login2, col_login3 = st.columns([1, 2, 1])
+    with col_login2:
+        aba = st.radio("Escolha uma opção:", ["Entrar na Minha Conta", "Criar Conta (7 Dias Grátis)"], horizontal=True)
+        email = st.text_input("E-mail:", key="login_email_centro")
+        password = st.text_input("Palavra-passe (mín. 6 caracteres):", type="password", key="login_pass_centro")
+
+        if aba == "Criar Conta (7 Dias Grátis)":
+            aceito_termos = st.checkbox(
+                "Concordo com os Termos e Condições, o Aviso Legal e a Política de Privacidade."
+            )
+            if st.button("🚀 Entrar e Aceder aos Gráficos (7 Dias Grátis)", type="primary", use_container_width=True):
+                if not aceito_termos:
+                    st.warning("⚠️ Assinale a caixa acima para aceitar os Termos e Condições e a Política de Privacidade.")
+                else:
+                    try:
+                        res = supabase.auth.sign_up({"email": email, "password": password})
+                        if res.user:
+                            supabase.table("perfis").insert({"id": res.user.id, "email": email}).execute()
+                            st.session_state["utilizador"] = res.user
+                            st.rerun()
+                    except Exception as e:
+                        st.error(f"Erro ao criar conta: {e}")
+        else:
+            if st.button("📈 Entrar e Ver Gráficos / Bollinger", type="primary", use_container_width=True):
                 try:
-                    res = supabase.auth.sign_up({"email": email, "password": password})
+                    res = supabase.auth.sign_in_with_password({"email": email, "password": password})
                     if res.user:
-                        supabase.table("perfis").insert({"id": res.user.id, "email": email}).execute()
                         st.session_state["utilizador"] = res.user
                         st.rerun()
-                except Exception as e:
-                    st.sidebar.error(f"Erro ao criar conta: {e}")
-    else:
-        if st.sidebar.button("Entrar", type="primary"):
-            try:
-                res = supabase.auth.sign_in_with_password({"email": email, "password": password})
-                if res.user:
-                    st.session_state["utilizador"] = res.user
-                    st.rerun()
-            except Exception:
-                st.sidebar.error("E-mail ou palavra-passe incorretos.")
+                except Exception:
+                    st.error("E-mail ou palavra-passe incorretos.")
 
-    st.info("👋 **Bem-vindo ao MarketScanner Pro!** Crie a sua conta gratuita na barra lateral (à esquerda) para desbloquear **7 dias de acesso livre**.")
     st.stop()
+
 
 user_id = st.session_state["utilizador"].id
 dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
