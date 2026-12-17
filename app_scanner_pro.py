@@ -151,9 +151,13 @@ user_id = st.session_state["utilizador"].id
 dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
 
 if not dados_perfil.data:
-    email_atual = st.session_state["utilizador"].email
-    supabase.table("perfis").insert({"id": user_id, "email": email_atual}).execute()
-    dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
+    try:
+        email_atual = st.session_state["utilizador"].email
+        supabase.table("perfis").upsert({"id": user_id, "email": email_atual}).execute()
+        dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
+    except Exception:
+        pass
+
 
 perfil = dados_perfil.data[0]
 data_criacao = datetime.fromisoformat(perfil["criado_em"].replace("Z", "+00:00"))
