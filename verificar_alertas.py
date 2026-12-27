@@ -3,7 +3,8 @@ import requests
 from supabase import create_client
 
 SUPABASE_URL = "https://" + "arviymkprercxnlpauax.supabase.co"
-SUPABASE_KEY = "sb_publishable_8oB1oixZbqZnW7fPobAVwA_XcadD2Cy"
+SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+
 TD_API_KEY = os.environ.get("TWELVE_DATA_API_KEY", "").strip()
 MS_API_KEY = os.environ.get("MARKETSTACK_API_KEY", "").strip()
 
