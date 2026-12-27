@@ -129,9 +129,13 @@ if not st.session_state["utilizador"]:
                     try:
                         res = supabase.auth.sign_up({"email": email, "password": password})
                         if res.user:
+                            if res.session:
+                                supabase.auth.set_session(res.session.access_token, res.session.refresh_token)
                             supabase.table("perfis").insert({"id": res.user.id, "email": email}).execute()
                             st.session_state["utilizador"] = res.user
+                            st.session_state["session"] = res.session
                             st.rerun()
+
                     except Exception as e:
                         st.error(f"Erro ao criar conta: {e}")
         else:
@@ -140,12 +144,15 @@ if not st.session_state["utilizador"]:
                     res = supabase.auth.sign_in_with_password({"email": email, "password": password})
                     if res.user:
                         st.session_state["utilizador"] = res.user
+                        st.session_state["session"] = res.session
                         st.rerun()
                 except Exception:
                     st.error("E-mail ou palavra-passe incorretos.")
 
     st.stop()
 
+if "session" in st.session_state and st.session_state["session"]:
+    supabase.auth.set_session(st.session_state["session"].access_token, st.session_state["session"].refresh_token)
 
 user_id = st.session_state["utilizador"].id
 dados_perfil = supabase.table("perfis").select("*").eq("id", user_id).execute()
